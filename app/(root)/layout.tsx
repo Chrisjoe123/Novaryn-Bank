@@ -4,8 +4,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <main>
-        {children}
+    <main className = "flex h-screen w-full font-inter">
+        SIDEBAR
+          {children}
     </main>
-  )
+  );
 }
