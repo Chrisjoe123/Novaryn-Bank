@@ -7,7 +7,7 @@ import React from 'react'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils';
 
-const SideBar = ({user}: SiderbarProps) => {
+const SideBar = ({ user }: SiderbarProps) => {
   const pathname = usePathname();
 
   return (
@@ -19,29 +19,29 @@ const SideBar = ({user}: SiderbarProps) => {
               src="icons/logo.svg"
               width={34}
               height={34}
-              alt = "Velora Bank"
+              alt="Velora Bank"
               className="size=[24px] max-xl:size-14"
-              />
+            />
             <h1 className="sidebar-logo">Velora Bank</h1>
           </Link>
           {sidebarLinks.map((item) => {
-              const isActive = pathname === item.route || pathname.startsWith(`${item.route}/`)
-              return(
-                <Link href={item.route}  key={item.label} className={cn('sidebar-link',{'bg-bank-gradient':isActive})}>
-                  <div className="relative size-6" >
-                    <Image src={item.imgURL} alt={item.label} fill className={cn({
-                      'brightness-[3] invert-0': isActive
-                    })} />
-                  </div>
-                  <p className={cn('sidebar-label',{'!text-white': isActive})}>
-                   {item.label}
-                  </p>
-                </Link>
-              )
-            })}
+            const isActive = pathname === item.route || pathname.startsWith(`${item.route}/`)
+            return (
+              <Link href={item.route} key={item.label} className={cn('sidebar-link', { 'bg-bank-gradient': isActive })}>
+                <div className="relative size-6" >
+                  <Image src={item.imgURL} alt={item.label} fill className={cn({
+                    'brightness-[3] invert-0': isActive
+                  })} />
+                </div>
+                <p className={cn('sidebar-label', { '!text-white': isActive })}>
+                  {item.label}
+                </p>
+              </Link>
+            )
+          })}
           USER
         </nav>
-        
+
         FOOTER
       </section>
     </div>

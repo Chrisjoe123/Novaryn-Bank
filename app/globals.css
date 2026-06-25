@@ -110,11 +110,13 @@
 }
 
 @layer utilities {
+
   /* Scrollbar hiding – kept here for direct className use in JSX */
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
@@ -123,9 +125,11 @@
   .bg-bank-gradient {
     background-image: linear-gradient(90deg, #0179FE 0%, #4893FF 100%);
   }
+
   .bg-gradient-mesh {
     background-image: url('/icons/gradient-mesh.svg');
   }
+
   .bg-bank-green-gradient {
     background-image: linear-gradient(90deg, #01797A 0%, #489399 100%);
   }
@@ -136,7 +140,7 @@
 
   /* In Tailwind v4, !important on @apply is per-utility with ! prefix, not trailing !important */
   .sheet-content button {
-    @apply focus:!ring-0 focus-visible:!ring-transparent focus:!ring-offset-0 focus-visible:!ring-offset-0 focus-visible:!outline-none focus-visible:!border-none;
+    @apply focus: !ring-0 focus-visible: !ring-transparent focus: !ring-offset-0 focus-visible: !ring-offset-0 focus-visible: !outline-none focus-visible: !border-none;
   }
 
   .text14_padding10 {
@@ -157,14 +161,20 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-  .home::-webkit-scrollbar { display: none; }
+
+  .home::-webkit-scrollbar {
+    display: none;
+  }
 
   .home-content {
     @apply flex w-full flex-1 flex-col gap-8 px-5 sm:px-8 py-7 lg:py-12 xl:max-h-screen xl:overflow-y-scroll;
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-  .home-content::-webkit-scrollbar { display: none; }
+
+  .home-content::-webkit-scrollbar {
+    display: none;
+  }
 
   .home-header {
     @apply flex flex-col justify-between gap-8;
@@ -211,7 +221,10 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-  .right-sidebar::-webkit-scrollbar { display: none; }
+
+  .right-sidebar::-webkit-scrollbar {
+    display: none;
+  }
 
   .profile-banner {
     @apply h-[120px] w-full bg-cover bg-no-repeat;
@@ -367,7 +380,10 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-  .payment-transfer::-webkit-scrollbar { display: none; }
+
+  .payment-transfer::-webkit-scrollbar {
+    display: none;
+  }
 
   .payment-transfer_form-item {
     @apply flex w-full max-w-[850px] flex-col gap-3 md:flex-row lg:gap-8;
