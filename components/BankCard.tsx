@@ -18,12 +18,12 @@ const BankCard = ({account,userName,showBalance = true}: CreditCardProps) => {
                     </p>
                 </div>
                 <article className ="flex flex-col gap-2">
-                    <div className ="flex justify between">
+                    <div className ="flex justify-between">
                         <h1 className = "text-12 font-semibold text-white">
                             {userName}
                         </h1>
                         <h2 className = "text-12 font-semibold text-white">
-                            ●● / ●●
+                            ●● / ●● 
                         </h2>
                     </div>
                     <p className="text-14 font-semibold tracking-[1.1px] text-white">
@@ -37,14 +37,13 @@ const BankCard = ({account,userName,showBalance = true}: CreditCardProps) => {
                     width={20}
                     height={24}
                     alt="pay"
-                    className = "ml-5"
                 />
                 <Image
                     src="/icons/mastercard.svg"
                     width={45}
                     height={32}
                     alt="mastercard"
-                    
+                    className = "ml-5"
                 />
             </div>
             <Image 
