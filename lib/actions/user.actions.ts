@@ -1,5 +1,10 @@
 'use server';
 
+import { createAdminClient, createSessionClient} from "@/lib/appwrite";
+import { ID } from "node-appwrite";
+import { cookies } from "next/headers";
+import { parseStringify } from "@/lib/utils";
+
 export const signIn = async () => {
     try {
         // Mutation / Database / make Fetc
@@ -9,9 +14,42 @@ export const signIn = async () => {
 }
 
 export const signUp = async (userData: SignUpParams) => {
+    const {email, password, firstName, lastName} = userData;
     try {
-        // create user acount
+        const { account } = await createAdminClient();
+
+        const newUserAccount = await account.create({
+            userId: ID.unique(),
+            email,
+            password,
+            name: `${firstName} ${lastName}`
+        });
+        const session = await account.createEmailPasswordSession({
+            email,
+            password
+        });
+
+        (await cookies()).set("my-custom-session", session.secret, {
+            path: "/",
+            httpOnly: true,
+            sameSite: "strict",
+            secure: true,
+        });
+
+        return parseStringify(newUserAccount);
     } catch (error) {
         console.error('Error',error);
     }
+}
+
+// ... your initilization functions
+
+export async function getLoggedInUser() {
+  try {
+    const { account } = await createSessionClient();
+    const user = await account.get();
+    return parseStringify(user);
+  } catch (error) {
+    return null;
+  }
 }
