@@ -57,5 +57,7 @@ export const getTransactionsByBankId = async ({bankId}: getTransactionsByBankIdP
     return parseStringify(transactions);
   } catch (error) {
     console.log(error);
+    // Return empty result so callers don't crash on undefined.documents
+    return parseStringify({ total: 0, documents: [] });
   }
 }
