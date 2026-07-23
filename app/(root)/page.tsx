@@ -7,7 +7,7 @@ import RecentTransactions from '@/components/RecentTransactions'
 
 const Home = async ({searchParams: {id, page}}: SearchParamProps) => {
     const currentpage = Number(page as string) || 1;
-  const  loggedIn = await getLoggedInUser();
+    const  loggedIn = await getLoggedInUser();
     const accounts = await getAccounts({userId: loggedIn?.$id})
 
     if(!accounts) return;
