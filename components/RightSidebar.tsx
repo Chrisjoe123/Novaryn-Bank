@@ -4,8 +4,12 @@ import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import BankCard from './BankCard'
+import Category from './Category'
+import { countTransactionCategories } from '@/lib/utils'
 
 const RightSidebar = ({user,transactions,banks}: RightSidebarProps) => {
+    const categories: CategoryCount[] = countTransactionCategories(transactions);
+
   return (
     <div>
         <aside className= "right-sidebar">
@@ -55,7 +59,17 @@ const RightSidebar = ({user,transactions,banks}: RightSidebarProps) => {
                         )}
 
                     </div>
-                ) } 
+                ) }
+                <div className = "mt-10 flex flex-1 flex-col gap-6">
+                    <h2 className="header-2">Top Categories</h2>
+                    <div className = "space-y-5">
+                        {categories.map((category,index) => (
+                            <Category key={category.name} category={category}/>
+                        ))}
+
+                    </div>
+
+                </div>
 
             </section>
 
