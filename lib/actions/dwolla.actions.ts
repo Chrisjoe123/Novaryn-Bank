@@ -35,13 +35,20 @@ export const createFundingSource = async (
       })
       .then((res) => res.headers.get("location"));
   } catch (err: any) {
+    // Log the full Dwolla error body for debugging
+    console.error("Creating a Funding Source Failed — body:", JSON.stringify(err?.body ?? err?.message ?? err));
+
     // If bank already linked, return the existing funding source URL
     const body = err?.body;
     if (body?.code === "DuplicateResource") {
       const existingUrl = body?._links?.about?.href;
       if (existingUrl) return existingUrl as string;
+      // body exists but no href - log and re-throw
+      console.error("DuplicateResource but no existing URL found in:", JSON.stringify(body));
     }
-    console.error("Creating a Funding Source Failed: ", err);
+
+    // Re-throw so the caller gets the real error instead of undefined
+    throw err;
   }
 };
 

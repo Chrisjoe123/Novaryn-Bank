@@ -37,6 +37,7 @@ const formSchema = z.object({
 const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -51,6 +52,7 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
 
   const submit = async (data: z.infer<typeof formSchema>) => {
     setIsLoading(true);
+    setErrorMessage(null);
 
     try {
       const receiverAccountId = decryptId(data.sharableId);
@@ -58,6 +60,13 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
         accountId: receiverAccountId,
       });
       const senderBank = await getBank({ documentId: data.senderBank });
+
+      if (!senderBank) throw new Error("Sender bank account not found.");
+      if (!receiverBank) throw new Error("Receiver bank account not found. Check the sharable ID.");
+      if (!senderBank.fundingSourceUrl) throw new Error("Sender bank has no linked funding source. Please reconnect your bank.");
+      if (!receiverBank.fundingSourceUrl) throw new Error("Receiver bank has no linked funding source.");
+      if (senderBank.fundingSourceUrl === receiverBank.fundingSourceUrl)
+        throw new Error("Cannot transfer to the same User bank account.");
 
       const transferParams = {
         sourceFundingSourceUrl: senderBank.fundingSourceUrl,
@@ -86,8 +95,9 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
           router.push("/");
         }
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Submitting create transfer request failed: ", error);
+      setErrorMessage(error?.message || "Transfer failed. Please try again.");
     }
 
     setIsLoading(false);
@@ -237,6 +247,9 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
         />
 
         <div className="payment-transfer_btn-box">
+          {errorMessage && (
+            <p className="text-14 font-medium text-red-500 mb-2">{errorMessage}</p>
+          )}
           <Button type="submit" className="payment-transfer_btn">
             {isLoading ? (
               <>

@@ -6,17 +6,18 @@ import { formatAmount } from '@/lib/utils';
 import TransactionsTable from '@/components/TransactionsTable';
 import { Pagination } from '@/components/Pagination';
 
-const TransactionHistory = async ({ searchParams: { id, page } }: SearchParamProps) => {
+const TransactionHistory = async ({ searchParams }: SearchParamProps) => {
+  const { id, page } = await searchParams;
   const currentpage = Number(page as string) || 1;
   const loggedIn = await getLoggedInUser();
-  const accounts = await getAccounts({ userId: loggedIn?.$id });
+  const accounts = await getAccounts({ userId: loggedIn?.userId });
 
   if (!accounts) return;
 
   const accountsData = accounts?.data;
   const appwriteItemId = (id as string) || accountsData[0]?.appwriteItemId;
 
-  const account = await getAccount({ appwriteItemId });
+  const account = appwriteItemId ? await getAccount({ appwriteItemId }) : null;
 
   const rowsPerPage = 10;
   const totalPages = Math.ceil(account?.transactions.length / rowsPerPage);
