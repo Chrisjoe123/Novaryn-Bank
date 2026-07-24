@@ -34,7 +34,13 @@ export const createFundingSource = async (
         plaidToken: options.plaidToken,
       })
       .then((res) => res.headers.get("location"));
-  } catch (err) {
+  } catch (err: any) {
+    // If bank already linked, return the existing funding source URL
+    const body = err?.body;
+    if (body?.code === "DuplicateResource") {
+      const existingUrl = body?._links?.about?.href;
+      if (existingUrl) return existingUrl as string;
+    }
     console.error("Creating a Funding Source Failed: ", err);
   }
 };

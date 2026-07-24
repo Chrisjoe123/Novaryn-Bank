@@ -9,14 +9,15 @@ const Home = async ({searchParams}: SearchParamProps) => {
     const {id, page} = await searchParams;
     const currentpage = Number(page as string) || 1;
     const  loggedIn = await getLoggedInUser();
-    const accounts = await getAccounts({userId: loggedIn?.$id})
+    const account = await getAccounts({ userId: loggedIn?.userId })
 
-    if(!accounts) return;
+    const accounts = account;
+    if (!accounts) return;
 
     const accountsData = accounts?.data;
     const appwriteItemId = (id as string) || accountsData[0]?.appwriteItemId;
 
-    const account = await getAccount({appwriteItemId});
+    const accountDetails = appwriteItemId ? await getAccount({ appwriteItemId }) : null;
 
   return (
     <section className="home">
@@ -37,7 +38,7 @@ const Home = async ({searchParams}: SearchParamProps) => {
             </header>
             <RecentTransactions
                 accounts = {accountsData}
-                transactions= {account?.transactions}
+                transactions= {accountDetails?.transactions}
                 appwriteItemId={appwriteItemId}
                 page = {currentpage}
             />
@@ -45,7 +46,7 @@ const Home = async ({searchParams}: SearchParamProps) => {
 
         <RightSidebar 
             user = {loggedIn}
-            transactions= {account?.transactions}
+            transactions= {accountDetails?.transactions}
             banks= {accountsData?.slice(0,2)}
         />
     </section>

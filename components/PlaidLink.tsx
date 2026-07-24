@@ -4,7 +4,7 @@ import {PlaidLinkOnSuccess, PlaidLinkOptions, usePlaidLink} from 'react-plaid-li
 import { StyledString } from 'next/dist/build/swc/types';
 import { useRouter } from 'next/navigation';
 import { createLinkToken, exchangePublicToken } from '@/lib/actions/user.actions';
-import router from 'next/router';
+
 import Image from 'next/image';
 
 const PlaidLink = ({user,variant}:PlaidLinkProps) => {
@@ -28,7 +28,7 @@ const PlaidLink = ({user,variant}:PlaidLinkProps) => {
             user,
         })
 
-        router.push('/');
+        Router.push('/');
     }, [user])
     
 
