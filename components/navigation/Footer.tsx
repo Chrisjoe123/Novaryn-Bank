@@ -13,11 +13,7 @@ const Footer = ({ user, type ='desktop'}: FooterProps) => {
         if(loggedOut) router.push('/sign-in');
 
     }
-
   return (
-
-    
-
     <footer className='footer'>
         <div className={type === 'mobile' ? 'footer_name-mobile': 'footer_name'}>
             <p className='text-xl font-bold text-gray-700'>

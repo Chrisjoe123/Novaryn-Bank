@@ -4,7 +4,8 @@ import {
     Sheet,
     SheetClose,
     SheetContent,
-    SheetTrigger
+    SheetTrigger,
+    SheetTitle
 } from "@/components/ui/sheet"
 import { sidebarLinks } from "@/constants"
 import Image from "next/image"
@@ -12,11 +13,12 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { usePathname } from "next/navigation"
 import Footer from "@/components/navigation/Footer"
+import PlaidLink from "@/components/banking/PlaidLink"
 import { useState } from "react"
 
 const TRANSFER_ROUTE = '/payment-transfer';
 
-const MobileNav = ({user, hasBank}: MobileNavProps) => {
+const MobileNav = ({ user, hasBank }: MobileNavProps) => {
     const pathname = usePathname();
     const [showWarning, setShowWarning] = useState(false);
 
@@ -38,14 +40,15 @@ const MobileNav = ({user, hasBank}: MobileNavProps) => {
                     />
                 </SheetTrigger>
                 <SheetContent side="left" className="border-none bg-white">
-                    <Link href="/" className="cursor-pointer flex items-center gap-1 px-4">
+                    <SheetTitle className="sr-only">Navigation</SheetTitle>
+                    <Link href="/" className="cursor-pointer flex items-center gap-1 px-6 pt-10"  >
                         <Image
-                            src="icons/logo.svg"
+                            src="/icons/LogoOnly.svg"
                             width={34}
                             height={34}
-                            alt="Velora Bank"
+                            alt="Novaryn Bank"
                         />
-                        <h1 className="text-26 font-ibm-plex-serif font-bold text-black-1">Velora Bank</h1>
+                        <h1 className="text-26 font-ibm-plex-serif font-bold text-black-1">Novaryn Bank</h1>
                     </Link>
                     <div className="mobilenav-sheet">
                         <SheetClose asChild>
@@ -65,10 +68,10 @@ const MobileNav = ({user, hasBank}: MobileNavProps) => {
                                                 <Image
                                                     src={item.imgURL}
                                                     alt={item.label}
-                                                    width={20}
-                                                    height={20}
+                                                    width={24}
+                                                    height={24}
                                                 />
-                                                <p className="text-16 font-semibold text-black-2">
+                                                <p className="text-18 font-semibold text-black-2">
                                                     {item.label}
                                                 </p>
                                             </button>
@@ -85,11 +88,11 @@ const MobileNav = ({user, hasBank}: MobileNavProps) => {
                                                 <Image
                                                     src={item.imgURL}
                                                     alt={item.label}
-                                                    width={20}
-                                                    height={20}
+                                                    width={24}
+                                                    height={24}
                                                     className={cn({ 'brightness-[3] invert-0': isActive })}
                                                 />
-                                                <p className={cn('text-16 font-semibold text-black-2', { 'text-white': isActive })}>
+                                                <p className={cn('text-18 font-semibold text-black-2', { 'text-white': isActive })}>
                                                     {item.label}
                                                 </p>
                                             </Link>
@@ -98,7 +101,6 @@ const MobileNav = ({user, hasBank}: MobileNavProps) => {
                                 })}
                             </nav>
                         </SheetClose>
-
                         {/* No-bank warning */}
                         {showWarning && (
                             <div className="sidebar-no-bank-toast" style={{ bottom: '5rem' }}>

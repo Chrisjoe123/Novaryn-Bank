@@ -11,7 +11,7 @@ import PlaidLink from '@/components/banking/PlaidLink'
 
 const TRANSFER_ROUTE = '/payment-transfer';
 
-const SideBar = ({user, hasBank}: SiderbarProps) => {
+const SideBar = ({ user, hasBank }: SiderbarProps) => {
   const pathname = usePathname();
   const [showWarning, setShowWarning] = useState(false);
 
@@ -24,15 +24,15 @@ const SideBar = ({user, hasBank}: SiderbarProps) => {
     <div>
       <section className="sidebar">
         <nav className="flex flex-col gap-4">
-          <Link href="/" className="mb-12 cursor-pointer flex items-center gap-2">
+          <Link href="/" className="mb-12 cursor-pointer flex items-center gap-2 md:px-3 2xl:px-4">
             <Image
-              src="icons/logo.svg"
+              src="/icons/LogoOnly.svg"
               width={34}
               height={34}
-              alt="Velora Bank"
-              className="size=[24px] max-xl:size-14"
+              alt="Novaryn Bank"
+              className="size-[24px] max-xl:size-14"
             />
-            <h1 className="sidebar-logo">Velora Bank</h1>
+            <h1 className="sidebar-logo">Novaryn Bank</h1>
           </Link>
 
           {sidebarLinks.map((item) => {

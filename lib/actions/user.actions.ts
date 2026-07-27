@@ -38,10 +38,10 @@ export const signIn = async ({ email, password }: signInProps) => {
     try {
         const { account } = await createAdminClient();
 
-        const session = await account.createEmailPasswordSession({
+        const session = await account.createEmailPasswordSession(
             email,
             password
-        });
+        );
 
         const cookieStore = await cookies();
         cookieStore.set("appwrite-session", session.secret, {

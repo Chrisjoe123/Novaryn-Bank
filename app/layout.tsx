@@ -4,18 +4,18 @@ import type { Metadata } from "next";
 import "./globals.css"
 import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-inter'})
-const ibmPlexSerif =  IBM_Plex_Serif({
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const ibmPlexSerif = IBM_Plex_Serif({
   subsets: ['latin'],
-  weight: ['400','700'],
+  weight: ['400', '700'],
   variable: '--font-ibm-plex-serif'
 })
 
 export const metadata: Metadata = {
-  title: "Velora Bank",
-  description: "Velora is a modern banking platform for everyone",
+  title: "Novaryn Bank",
+  description: "Novaryn is a modern banking platform for everyone",
   icons: {
-    icon: "/public/icons/logo.svg"
+    icon: "/public/icons/LogoOnly.svg"
   }
 };
 
