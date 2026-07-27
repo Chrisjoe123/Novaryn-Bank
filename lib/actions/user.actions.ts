@@ -254,6 +254,10 @@ export const exchangePublicToken = async ({
 
 export const getBanks = async ({ userId }: getBanksProps) => {
     try {
+        if (!userId || typeof userId !== 'string' || userId.trim() === '') {
+            return [];
+        }
+
         const { database } = await createAdminClient();
 
         const banks = await database.listDocuments(
@@ -266,6 +270,7 @@ export const getBanks = async ({ userId }: getBanksProps) => {
     }
     catch (error) {
         console.log(error);
+        return [];
     }
 }
 

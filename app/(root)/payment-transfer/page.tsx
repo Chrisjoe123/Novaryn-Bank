@@ -1,5 +1,5 @@
-import HeaderBox from '@/components/HeaderBox'
-import PaymentTransferForm from '@/components/PaymentTransferForm'
+import HeaderBox from '@/components/shared/HeaderBox'
+import PaymentTransferForm from '@/components/forms/PaymentTransferForm'
 import { getLoggedInUser } from '@/lib/actions/user.actions'
 import { getAccounts } from '@/lib/actions/bank.actions'
 import React from 'react'

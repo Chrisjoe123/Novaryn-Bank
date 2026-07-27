@@ -23,7 +23,7 @@ import { Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { getLoggedInUser, signIn, signUp } from '@/lib/actions/user.actions';
 import { PlaidApi } from 'plaid';
-import PlaidLink from './PlaidLink';
+import PlaidLink from '@/components/banking/PlaidLink';
 
 const AuthForm = ({ type }: {type: string}) => {
 

@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import React from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { BankTabItem } from './BankTabItem'
-import BankInfo from './BankInfo'
+import { BankTabItem } from '@/components/banking/BankTabItem'
+import BankInfo from '@/components/banking/BankInfo'
 import TransactionsTable from './TransactionsTable'
 import { Pagination } from './Pagination'
 

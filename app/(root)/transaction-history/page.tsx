@@ -1,10 +1,10 @@
 import React from 'react'
-import HeaderBox from '@/components/HeaderBox';
+import HeaderBox from '@/components/shared/HeaderBox';
 import { getAccount, getAccounts } from '@/lib/actions/bank.actions';
 import { getLoggedInUser } from '@/lib/actions/user.actions';
 import { formatAmount } from '@/lib/utils';
-import TransactionsTable from '@/components/TransactionsTable';
-import { Pagination } from '@/components/Pagination';
+import TransactionsTable from '@/components/transactions/TransactionsTable';
+import { Pagination } from '@/components/transactions/Pagination';
 
 const TransactionHistory = async ({ searchParams }: SearchParamProps) => {
   const { id, page } = await searchParams;

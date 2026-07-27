@@ -1,38 +1,48 @@
-import BankCard from '@/components/BankCard'
-import HeaderBox from '@/components/HeaderBox'
+import BankCard from '@/components/banking/BankCard'
+import HeaderBox from '@/components/shared/HeaderBox'
+import NoBankState from '@/components/banking/NoBankState'
 import { getAccounts } from '@/lib/actions/bank.actions'
 import { getLoggedInUser } from '@/lib/actions/user.actions'
 import React from 'react'
 
 const MyBanks = async () => {
-  const  loggedIn = await getLoggedInUser();
+  const loggedIn = await getLoggedInUser();
   const accounts = await getAccounts({userId: loggedIn?.userId})
+  const accountsData = accounts?.data ?? [];
+  const hasNoBanks = !accounts || accountsData.length === 0;
+
   return (
-    <section className = "flex">
+    <section className="flex">
       <div className="my-banks">
         <HeaderBox
           title="My Bank Accounts"
           subtext="Manage your bank accounts and transactions efficiently"
         />
-        <div className = "space-y-4">
-          <h2 className = "header-2">
-            Your Cards
-          </h2>
-          <div className = "flex flex-wrap gap-6">
-            {accounts && accounts.data.map((a:Account) => (
-              <BankCard
-                key={a.id}
-                account={a}
-                userName={loggedIn?.firstName}
-              />
-            ))}
+        {hasNoBanks ? (
+          <NoBankState
+            user={loggedIn}
+            title="No Bank Accounts Found"
+            subtext="You haven't linked any bank accounts yet. Connect your first bank to get started."
+          />
+        ) : (
+          <div className="space-y-4">
+            <h2 className="header-2">
+              Your Cards
+            </h2>
+            <div className="flex flex-wrap gap-6">
+              {accountsData.map((a: Account) => (
+                <BankCard
+                  key={a.id}
+                  account={a}
+                  userName={loggedIn?.firstName}
+                />
+              ))}
+            </div>
           </div>
-        </div>
-
-
+        )}
       </div>
     </section>
   )
 }
 
-export default MyBanks
+export default MyBanks

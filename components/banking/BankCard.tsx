@@ -2,7 +2,7 @@ import Link from 'next/link';
 import React from 'react'
 import {formatAmount} from '@/lib/utils';
 import Image from 'next/image';
-import Copy from '@/components/Copy';
+import Copy from '@/components/forms/Copy';
 
 const BankCard = ({account,userName,showBalance = true}: CreditCardProps) => {
   return (

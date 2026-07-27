@@ -158,6 +158,7 @@ declare interface HeaderBoxProps {
 
 declare interface MobileNavProps {
   user: User;
+  hasBank?: boolean;
 }
 
 declare interface PageHeaderProps {
@@ -222,6 +223,7 @@ declare interface RightSidebarProps {
 
 declare interface SiderbarProps {
   user: User;
+  hasBank?: boolean;
 }
 
 declare interface RecentTransactionsProps {

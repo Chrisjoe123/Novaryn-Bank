@@ -1,10 +1,10 @@
 'use client'
 
 import React from 'react'
-import Link from 'next/link'
 import Image from 'next/image'
 import BankCard from './BankCard'
-import Category from './Category'
+import Category from '@/components/transactions/Category'
+import PlaidLink from './PlaidLink'
 import { countTransactionCategories } from '@/lib/utils'
 
 const RightSidebar = ({user,transactions,banks}: RightSidebarProps) => {
@@ -30,12 +30,9 @@ const RightSidebar = ({user,transactions,banks}: RightSidebarProps) => {
                 </div>
             </section>
             <section className = "banks">
-                <div className = "flex w-full justify-between">
+                <div className="flex w-full justify-between">
                     <h2 className="header-2">My Banks</h2>
-                    <Link href="/" className = "flex gap-2">
-                        <Image src="/icons/plus.svg" alt = "plus" width={20} height={20}/>
-                        <h2 className = "text-14 font-semibold text-gray-600">Add Bank</h2>
-                    </Link>
+                    <PlaidLink user={user} variant="ghost" />
                 </div>
                 {banks?.length > 0 && (
                     <div className="relative flex flex-1 flex-col items-center justify-center gap-5">
