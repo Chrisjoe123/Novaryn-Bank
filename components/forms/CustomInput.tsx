@@ -23,7 +23,7 @@ const CustomInput = ({ control, name, label, placeholder }: CustomInput) => {
             control={control}
             name={name}
             render={({ field }) => (
-                <FormItem className="form-item">
+                <FormItem className="form-item flex-1">
                     <FormLabel className="form-label">
                         {label}
                     </FormLabel>
