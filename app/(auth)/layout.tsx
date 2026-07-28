@@ -8,13 +8,13 @@ export default function RootLayout({
   return (
     <main className="flex min-h-screen w-full justify-between font-inter">
         {children}
-        <div className="auth-asset">
-          <div>
-            <Image src="/icons/auth-image.svg"
+        <div className="auth-asset relative h-screen w-full">
+          <Image 
+            src="/icons/HeroImage.png"
             alt="Auth Image"
-            width={500}
-            height={500}/>
-          </div>
+            fill
+            className="object-cover"
+          />
         </div>
     </main>
   )
