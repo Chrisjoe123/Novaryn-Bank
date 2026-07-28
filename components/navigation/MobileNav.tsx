@@ -15,6 +15,7 @@ import { usePathname } from "next/navigation"
 import Footer from "@/components/navigation/Footer"
 import PlaidLink from "@/components/banking/PlaidLink"
 import { useState } from "react"
+import { ThemeToggle } from "@/components/ui/ThemeToggle"
 
 const TRANSFER_ROUTE = '/payment-transfer';
 
@@ -114,7 +115,12 @@ const MobileNav = ({ user, hasBank }: MobileNavProps) => {
                             </div>
                         )}
 
-                        <Footer user={user} type="mobile" />
+                        <div className="mt-auto flex flex-col gap-4">
+                            <div className="px-6">
+                                <ThemeToggle />
+                            </div>
+                            <Footer user={user} type="mobile" />
+                        </div>
                     </div>
                 </SheetContent>
             </Sheet>

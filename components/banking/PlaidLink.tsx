@@ -49,8 +49,9 @@ const PlaidLink = ({user,variant}:PlaidLinkProps) => {
                 Connect Bank
             </Button>
         ): variant === 'ghost' ? (
-            <Button  onClick = {() => open()} variant="ghost">
-                Connect Bank
+            <Button onClick={() => open()} variant="ghost" className="flex gap-2 bg-blue-25 dark:bg-card hover:bg-blue-100 dark:hover:bg-white/10 dark:border dark:border-gray-800">
+                <Image src="/icons/plus.svg" width={20} height={20} alt="plus" className="dark:invert" />
+                <h2 className="text-14 font-semibold text-gray-600 dark:text-white">Connect Bank</h2>
             </Button>
         ):(
             <Button onClick = {() => open()} className="plaidlink-default">

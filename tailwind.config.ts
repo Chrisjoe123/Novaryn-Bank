@@ -21,41 +21,74 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Custom banking palette
-        "blue-25": "#EFF8FF",
-        "blue-100": "#D1E9FF",
-        "blue-500": "#2E90FA",
-        "blue-600": "#1570EF",
-        "blue-700": "#175CD3",
-        "gray-25": "#FCFCFD",
-        "gray-200": "#EAECF0",
-        "gray-300": "#D0D5DD",
-        "gray-500": "#667085",
-        "gray-600": "#475467",
-        "gray-700": "#344054",
-        "gray-900": "#101828",
-        "black-1": "#00214F",
-        "black-2": "#344054",
-        "sky-1": "#F0F9FF",
-        "green-1": "#12B76A",
-        "green-2": "#F6FEF9",
-        "red-0": "#FEF3F2",
-        "red-25": "#FEF3F2",
-        bankGradient: "#0179FE",
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
+        // Custom banking palette - retained for backward compatibility
+        "blue-25": "hsl(var(--blue-25))",
+        "blue-100": "hsl(var(--blue-100))",
+        "blue-500": "hsl(var(--blue-500))",
+        "blue-600": "hsl(var(--blue-600))",
+        "blue-700": "hsl(var(--blue-700))",
+        "gray-25": "hsl(var(--gray-25))", // Moved to CSS var
+        "gray-200": "hsl(var(--gray-200))", // Moved to CSS var
+        "gray-300": "hsl(var(--gray-300))", // Moved to CSS var
+        "gray-500": "hsl(var(--gray-500))", // Moved to CSS var
+        "gray-600": "hsl(var(--gray-600))", // Moved to CSS var
+        "gray-700": "hsl(var(--gray-700))", // Moved to CSS var
+        "gray-900": "hsl(var(--gray-900))", // Moved to CSS var
+        "black-1": "hsl(var(--black-1))",
+        "black-2": "hsl(var(--black-2))",
+        "sky-1": "hsl(var(--sky-1))",
+        "green-1": "hsl(var(--green-1))",
+        "green-2": "hsl(var(--green-2))",
+        "red-0": "hsl(var(--red-0))",
+        "red-25": "hsl(var(--red-25))",
+        bankGradient: "hsl(var(--bankGradient))",
         "blue-25/20": "rgba(239,248,255,0.20)",
         // Success palette (used in transactionCategoryStyles)
-        "success-25": "#F6FEF9",
-        "success-100": "#D1FADF",
-        "success-600": "#039855",
-        "success-700": "#027A48",
-        "success-900": "#054F31",
+        "success-25": "hsl(var(--success-25))",
+        "success-100": "hsl(var(--success-100))",
+        "success-600": "hsl(var(--success-600))",
+        "success-700": "hsl(var(--success-700))",
+        "success-900": "hsl(var(--success-900))",
         // Pink palette (used in transactionCategoryStyles)
-        "pink-25": "#FFF5F7",
-        "pink-100": "#FFE4E8",
-        "pink-500": "#F63D68",
-        "pink-600": "#E31B54",
-        "pink-700": "#C01048",
-        "pink-900": "#89123E",
+        "pink-25": "hsl(var(--pink-25))",
+        "pink-100": "hsl(var(--pink-100))",
+        "pink-500": "hsl(var(--pink-500))",
+        "pink-600": "hsl(var(--pink-600))",
+        "pink-700": "hsl(var(--pink-700))",
+        "pink-900": "hsl(var(--pink-900))",
       },
       backgroundImage: {
         "bank-gradient":
@@ -71,6 +104,11 @@ const config: Config = {
       },
       fontFamily: {
         "ibm-plex-serif": ["IBM Plex Serif", "serif"],
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
       },
     },
   },

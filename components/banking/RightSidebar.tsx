@@ -30,7 +30,7 @@ const RightSidebar = ({user,transactions,banks}: RightSidebarProps) => {
                 </div>
             </section>
             <section className = "banks">
-                <div className="flex w-full justify-between">
+                <div className="flex w-full justify-between items-center">
                     <h2 className="header-2">My Banks</h2>
                     <PlaidLink user={user} variant="ghost" />
                 </div>

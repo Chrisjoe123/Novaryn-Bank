@@ -30,7 +30,7 @@ const BankInfo = ({ account, appwriteItemId, type }: BankInfoProps) => {
   return (
     <div
       onClick={handleBankChange}
-      className={cn(`bank-info ${colors.bg}`, {
+      className={cn(`bank-info ${colors.bg} dark:bg-card dark:border-white`, {
         "shadow-sm border-blue-700": type === "card" && isActive,
         "rounded-xl": type === "card",
         "hover:shadow-sm cursor-pointer": type === "card",
@@ -50,20 +50,20 @@ const BankInfo = ({ account, appwriteItemId, type }: BankInfoProps) => {
       <div className="flex w-full flex-1 flex-col justify-center gap-1">
         <div className="bank-info_content">
           <h2
-            className={`text-16 line-clamp-1 flex-1 font-bold text-blue-900 ${colors.title}`}
+            className={`text-16 line-clamp-1 flex-1 font-bold text-blue-900 ${colors.title} dark:text-white`}
           >
             {account.name}
           </h2>
           {type === "full" && (
             <p
-              className={`text-12 rounded-full px-3 py-1 font-medium text-blue-700 ${colors.subText} ${colors.lightBg}`}
+              className={`text-12 rounded-full px-3 py-1 font-medium text-blue-700 ${colors.subText} ${colors.lightBg} dark:text-white dark:bg-white/10`}
             >
               {account.subtype}
             </p>
           )}
         </div>
 
-        <p className={`text-16 font-medium text-blue-700 ${colors.subText}`}>
+        <p className={`text-16 font-medium text-blue-700 ${colors.subText} dark:text-white`}>
           {formatAmount(account.currentBalance)}
         </p>
       </div>
