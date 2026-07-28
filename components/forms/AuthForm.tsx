@@ -88,8 +88,8 @@ const AuthForm = ({ type }: { type: string }) => {
                 <Link href="/" className="cursor-pointer flex items-center gap-1">
                     <Image
                         src="/icons/LogoOnly.svg"
-                        width={34}
-                        height={34}
+                        width={60}
+                        height={60}
                         alt="Novaryn Bank"
                     />
                     <h1 className="text-26 font-ibm-plex-serif font-bold text-black-1" >Novaryn Bank</h1>

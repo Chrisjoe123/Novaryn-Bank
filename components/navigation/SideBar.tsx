@@ -27,10 +27,10 @@ const SideBar = ({ user, hasBank }: SiderbarProps) => {
           <Link href="/" className="mb-12 cursor-pointer flex items-center gap-2 md:px-3 2xl:px-4">
             <Image
               src="/icons/LogoOnly.svg"
-              width={34}
-              height={34}
+              width={60}
+              height={60}
               alt="Novaryn Bank"
-              className="size-[24px] max-xl:size-14"
+              className="size-[60px] max-xl:size-14"
             />
             <h1 className="sidebar-logo">Novaryn Bank</h1>
           </Link>

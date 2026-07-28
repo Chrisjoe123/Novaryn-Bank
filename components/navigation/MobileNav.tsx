@@ -44,8 +44,8 @@ const MobileNav = ({ user, hasBank }: MobileNavProps) => {
                     <Link href="/" className="cursor-pointer flex items-center gap-1 px-6 pt-10"  >
                         <Image
                             src="/icons/LogoOnly.svg"
-                            width={34}
-                            height={34}
+                            width={30}
+                            height={30}
                             alt="Novaryn Bank"
                         />
                         <h1 className="text-26 font-ibm-plex-serif font-bold text-black-1">Novaryn Bank</h1>
