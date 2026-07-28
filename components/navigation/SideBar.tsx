@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils';
 import Footer from './Footer'
 import PlaidLink from '@/components/banking/PlaidLink'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 const TRANSFER_ROUTE = '/payment-transfer';
 
@@ -89,7 +90,12 @@ const SideBar = ({ user, hasBank }: SiderbarProps) => {
           </div>
         )}
 
-        <Footer user={user} />
+        <div className="mt-auto flex flex-col gap-4">
+          <div className="px-4 xl:px-6">
+             <ThemeToggle textClassName="text-14 font-medium text-gray-600 dark:text-white max-xl:hidden" />
+          </div>
+          <Footer user={user} />
+        </div>
       </section>
     </div>
   )
