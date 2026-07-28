@@ -1,6 +1,6 @@
 import React from 'react'
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from './ui/form'
-import { Input } from "./ui/input"
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
+import { Input } from "@/components/ui/input"
 import { Control } from 'react-hook-form'
 import { z } from 'zod'
 import { authformSchema } from '@/lib/utils'
@@ -23,7 +23,7 @@ const CustomInput = ({ control, name, label, placeholder }: CustomInput) => {
             control={control}
             name={name}
             render={({ field }) => (
-                <FormItem className="form-item">
+                <FormItem className="form-item flex-1">
                     <FormLabel className="form-label">
                         {label}
                     </FormLabel>

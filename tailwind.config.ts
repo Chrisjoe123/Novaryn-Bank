@@ -7,6 +7,16 @@ const config: Config = {
     "./components/**/*.{ts,tsx,js,jsx}",
     "./pages/**/*.{ts,tsx,js,jsx}",
     "./lib/**/*.{ts,tsx,js,jsx}",
+    "./constants/**/*.{ts,tsx,js,jsx}",
+  ],
+  safelist: [
+    // Transaction category / status badge classes used dynamically from constants/index.ts
+    "border-pink-600", "bg-pink-500", "text-pink-700", "bg-inherit",
+    "border-success-600", "bg-green-600", "text-success-700",
+    "border-red-700", "bg-red-700", "text-red-700",
+    "border-[#F2F4F7]", "bg-gray-500", "text-[#344054]", "bg-[#F2F4F7]",
+    "border-[#12B76A]", "bg-[#12B76A]", "text-[#027A48]", "bg-[#ECFDF3]",
+    "border-[#0047AB]", "bg-blue-500", "text-blue-700",
   ],
   theme: {
     extend: {
@@ -33,6 +43,19 @@ const config: Config = {
         "red-25": "#FEF3F2",
         bankGradient: "#0179FE",
         "blue-25/20": "rgba(239,248,255,0.20)",
+        // Success palette (used in transactionCategoryStyles)
+        "success-25": "#F6FEF9",
+        "success-100": "#D1FADF",
+        "success-600": "#039855",
+        "success-700": "#027A48",
+        "success-900": "#054F31",
+        // Pink palette (used in transactionCategoryStyles)
+        "pink-25": "#FFF5F7",
+        "pink-100": "#FFE4E8",
+        "pink-500": "#F63D68",
+        "pink-600": "#E31B54",
+        "pink-700": "#C01048",
+        "pink-900": "#89123E",
       },
       backgroundImage: {
         "bank-gradient":
