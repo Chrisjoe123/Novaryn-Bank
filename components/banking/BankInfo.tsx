@@ -44,7 +44,7 @@ const BankInfo = ({ account, appwriteItemId, type }: BankInfoProps) => {
           width={20}
           height={20}
           alt={account.subtype}
-          className="m-2 min-w-5"
+          className="m-2 min-w-5 dark:invert"
         />
       </figure>
       <div className="flex w-full flex-1 flex-col justify-center gap-1">

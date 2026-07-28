@@ -13,7 +13,13 @@ export default function RootLayout({
             src="/icons/HeroImage.png"
             alt="Auth Image"
             fill
-            className="object-cover"
+            className="object-cover dark:hidden"
+          />
+          <Image 
+            src="/icons/HeroImage-DarkMode.png"
+            alt="Auth Image Dark"
+            fill
+            className="object-cover hidden dark:block"
           />
         </div>
     </main>
